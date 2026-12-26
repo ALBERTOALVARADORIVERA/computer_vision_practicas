@@ -63,3 +63,22 @@ python3 -m unittest discover -s tests -p 'test_*.py' -v
 ```
 
 El primer comando comprueba los identificadores, los vínculos recíprocos entre sesiones y laboratorios, y que cada enlace de Colab apunte a la ruta local declarada. El segundo verifica que cada unidad tenga una guía, una referencia al capítulo y una matriz con filas de entrega. **No abre Colab ni ejecuta notebooks.** Para integrar un notebook nuevo, añádelo en `resources` de la unidad correspondiente en `course-map.json`; deja el estado de Colab pendiente hasta verificar su ejecución y el enlace remoto. Registra el resultado en [verificación](docs/verification.md). L07 conserva la revisión fijada que consume el eBook.
+
+---
+
+## Entrega M00 — Diagnóstico de Color (`pilot/color_submission.ipynb`)
+
+* **Revisión Git del checkout o fuente:** `110cf0e`
+* **Entorno, versiones observadas y núcleo o comando usado:**
+  * **Núcleo / Entorno:** Google Colab (Python 3.13.18)
+  * **Versiones:** OpenCV 5.1.0 · NumPy 2.4.6 · Matplotlib 3.10.8
+  * **Comando de instalación:** `%pip install numpy matplotlib opencv-python-headless`
+* **Predicción, forma, píxeles y salida visual observada, con explicación:**
+  * **Predicción:** Al definir `(255, 0, 0)` en formato BGR (azul puro), se predijo que Matplotlib mostraría un cuadrado **rojo** antes de convertir (porque lee el primer canal como rojo) y un cuadrado **azul** después de aplicar `cv2.cvtColor(..., cv2.COLOR_BGR2RGB)`.
+  * **Forma (`.shape`):** `(32, 32, 3)` en ambas matrices.
+  * **Píxel central `[16, 16]`:** `(255, 0, 0)` en BGR y `(0, 0, 255)` en RGB.
+  * **Salida visual y explicación:** La salida coincidió con lo predicho: un cuadrado rojo a la izquierda y uno azul a la derecha. La conversión de color no altera las dimensiones ni la posición del objeto; únicamente invierte el orden entre el canal azul y el rojo para que Matplotlib interprete los colores correctamente.
+* **Pasos de reproducción:**
+  1. Abrir `pilot/color_submission.ipynb` en Google Colab.
+  2. Ir a **Entorno de ejecución > Reiniciar sesión y ejecutar todo** para limpiar la memoria y ejecutar todas las celdas en orden.
+  3. Confirmar que las versiones, las dimensiones `(32, 32, 3)`, los píxeles centrales y las dos vistas gráficas coinciden sin errores.
